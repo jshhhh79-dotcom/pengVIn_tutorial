@@ -1,14 +1,15 @@
 ---
 import "../styles/Navbar.css";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
 <nav>
-    <img src="/penVIn_logo.webp" alt="logo" width="120px" height="100px" />
+    <img src={${base}penVIn_logo.webp} alt="logo" width="120px" height="100px" />
     <ul>
         <a>Guia de instalacion de pengVIn</a>
         <a href="https://radicle.network/nodes/oak.radicle.garden/rad%3Az2K8fticzSEZb5PF9YDFk2GHY3V3b">
             <img
-                src="/radicle_logo.jpg"
+                src={${base}radicle_logo.jpg}
                 alt="Logo Radicle"
                 width="50"
                 height="50"
@@ -18,7 +19,7 @@ import "../styles/Navbar.css";
         </a>
         <a href="https://fluxer.gg/eP3RLDyP">
             <img
-                src="/fluxer_logo.jpg"
+                src={${base}fluxer_logo.webp}
                 alt="Logo Fluxer"
                 width="50"
                 height="50"
