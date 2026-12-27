@@ -8,3 +8,109 @@ const { titulo, abierto = false } = Astro.props;
         <slot />
     </div>
 </details>
+
+<script>
+    document
+        .querySelectorAll<HTMLDetailsElement>("details.Paso")
+        .forEach((details) => {
+            const summary = details.querySelector("summary");
+            const contenido = details.querySelector<HTMLElement>(".contenido");
+            if (!summary || !contenido) return;
+
+            let animacion: Animation | null = null;
+            let animacionContenido: Animation | null = null;
+            let cerrando = false;
+            let abriendo = false;
+
+            const duracion = 320;
+            const easing = "cubic-bezier(0.25, 0.8, 0.25, 1)";
+
+            const obtenerAlturaCerrada = () => {
+                const estilos = getComputedStyle(details);
+                const bordes =
+                    parseFloat(estilos.borderTopWidth) +
+                    parseFloat(estilos.borderBottomWidth);
+                return summary.getBoundingClientRect().height + bordes;
+            };
+
+            const abrir = () => {
+                abriendo = true;
+                cerrando = false;
+
+                const alturaInicial = details.getBoundingClientRect().height;
+                animacion?.cancel();
+                animacionContenido?.cancel();
+
+                details.open = true;
+                const alturaFinal = details.getBoundingClientRect().height;
+
+                animacion = details.animate(
+                    { height: [`${alturaInicial}px`, `${alturaFinal}px`] },
+                    { duration: duracion, easing },
+                );
+
+                animacionContenido = contenido.animate(
+                    [
+                        { opacity: 0, transform: "translateY(-6px)" },
+                        { opacity: 1, transform: "translateY(0)" },
+                    ],
+                    { duration: duracion, easing: "ease-out" },
+                );
+
+                animacion.onfinish = () => {
+                    animacion = null;
+                    abriendo = false;
+                };
+                animacion.oncancel = () => {
+                    abriendo = false;
+                };
+            };
+
+            const cerrar = () => {
+                cerrando = true;
+                abriendo = false;
+
+                const alturaInicial = details.getBoundingClientRect().height;
+                const alturaFinal = obtenerAlturaCerrada();
+
+                animacion?.cancel();
+                animacionContenido?.cancel();
+
+                animacion = details.animate(
+                    { height: [`${alturaInicial}px`, `${alturaFinal}px`] },
+                    { duration: duracion, easing },
+                );
+
+                animacionContenido = contenido.animate(
+                    [
+                        { opacity: 1, transform: "translateY(0)" },
+                        { opacity: 0, transform: "translateY(-6px)" },
+                    ],
+                    {
+                        duration: Math.round(duracion * 0.75),
+                        easing: "ease-in",
+                        fill: "forwards",
+                    },
+                );
+
+                animacion.onfinish = () => {
+                    details.open = false;
+                    animacionContenido?.cancel();
+                    animacion = null;
+                    cerrando = false;
+                };
+                animacion.oncancel = () => {
+                    cerrando = false;
+                };
+            };
+
+            summary.addEventListener("click", (e) => {
+                e.preventDefault();
+                if (cerrando || !details.open) {
+                    abrir();
+                } else if (abriendo || details.open) {
+                    cerrar();
+                }
+            });
+        });
+</script>

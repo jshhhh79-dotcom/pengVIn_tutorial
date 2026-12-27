@@ -4,28 +4,42 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
 <nav>
-    <img src={$(base)penVIn_logo.webp} alt="logo" width="120px" height="100px" />
+    <img src={`${base}penVIn_logo.webp`} alt="Logo PengVIn" width="120" height="100" />
     <ul>
-        <a>Guia de instalacion de pengVIn</a>
-        <a href="https://radicle.network/nodes/oak.radicle.garden/rad%3Az2K8fticzSEZb5PF9YDFk2GHY3V3b">
-            <img
-                src={$(base)radicle_logo.jpg}
-                alt="Logo Radicle"
-                width="50"
-                height="50"
-                class="nav-icono"
-            />
-            <span>repositorio RAD</span>
-        </a>
-        <a href="https://fluxer.gg/eP3RLDyP">
-            <img
-                src={$(base)fluxer_logo.webp}
-                alt="Logo Fluxer"
-                width="50"
-                height="50"
-                class="nav-icono"
-            />
-            <span>fluxer</span>
-        </a>
+        <li>
+            <a href={base}>Guia de instalacion de pengVIn</a>
+        </li>
+        <li>
+            <a
+                href="https://radicle.network/nodes/oak.radicle.garden/rad%3Az2K8fticzSEZb5PF9YDFk2GHY3V3b"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <img
+                    src={`${base}radicle_logo.jpg`}
+                    alt="Logo Radicle"
+                    width="50"
+                    height="50"
+                    class="nav-icono"
+                />
+                <span>repositorio RAD</span>
+            </a>
+        </li>
+        <li>
+            <a
+                href="https://fluxer.gg/eP3RLDyP"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <img
+                    src={`${base}fluxer_logo.jpg`}
+                    alt="Logo Fluxer"
+                    width="50"
+                    height="50"
+                    class="nav-icono"
+                />
+                <span>fluxer</span>
+            </a>
+        </li>
     </ul>
 </nav>

@@ -7,16 +7,18 @@ import { Icon } from "astro-icon/components";
 import "../styles/seccion.css";
 import "../styles/Main.css";
 import "../styles/fondo.css";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
-<html lang="en">
+<html lang="es">
     <head>
         <meta charset="utf-8" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+        <link rel="icon" href={`${base}favicon.ico`} />
         <meta name="viewport" content="width=device-width" />
         <meta name="generator" content={Astro.generator} />
-        <title>Astro</title>
+        <title>Guía de instalación de PengVIn</title>
     </head>
 
     <style>
@@ -37,10 +39,10 @@ import "../styles/fondo.css";
                     Esta es una guia de instalacion para el PORT PengVIn
                     mediante radicle en la terminal
                 </h1>
-                <h3 style="color: red;" >
+                <h2 class="aviso-bash">
                     Importante: Todo este proceso se recomienda hacer en una
                     terminal BASH
-                    <h3/>
+                </h2>
             </article>
 
             <div class="contenido_principal">
@@ -132,13 +134,11 @@ import "../styles/fondo.css";
                         </button>
                     </div>
 
-                    <p>
-                        solo te pedira dos cosas :
-                        <ol>
-                            <li>Nombre de usuario</li>
-                            <li>Contraseña</li>
-                        </ol>
-                    </p>
+                    <p>solo te pedira dos cosas :</p>
+                    <ol>
+                        <li>Nombre de usuario</li>
+                        <li>Contraseña</li>
+                    </ol>
                 </Seccion>
 
                 <Seccion titulo="4. Iniciar Nodo en Radicle">

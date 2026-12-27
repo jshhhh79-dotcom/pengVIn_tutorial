@@ -2,13 +2,17 @@ main {
     flex: 1;
 }
 
-.Titulo_central{
-    align-items: center;
+.Titulo_central {
     text-align: center;
-    color: #F83B78;
+    color: #f83b78;
 }
 
-.contenido_principal{
+.Titulo_central .aviso-bash {
+    color: #ff4d4d;
+    font-size: 1.15rem;
+}
+
+.contenido_principal {
     align-items: center;
     display: flex;
     flex-direction: column;
