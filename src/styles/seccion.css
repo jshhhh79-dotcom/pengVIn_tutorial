@@ -1,0 +1,190 @@
+.Paso {
+    width: 800px;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 12px auto;
+    color: #af44ef;
+
+    /* Cápsula redondeada transparente con efecto glassmorphism / blur */
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(175, 68, 239, 0.35);
+    box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.Paso:hover {
+    background: rgba(175, 68, 239, 0.1);
+    border-color: rgba(255, 46, 147, 0.5);
+    box-shadow:
+        0 10px 32px rgba(175, 68, 239, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.Paso[open] {
+    background: rgba(20, 10, 42, 0.32);
+    border-color: rgba(175, 68, 239, 0.55);
+}
+
+/* Título del desplegable sin la flecha izquierda */
+.Paso summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    padding: 16px 26px;
+    font-weight: 600;
+    color: #c574ff;
+    outline: none;
+    transition: color 0.25s ease;
+}
+
+.Paso summary::-webkit-details-marker {
+    display: none;
+}
+
+.Paso summary::marker {
+    display: none;
+    content: "";
+}
+
+.Paso summary:hover {
+    color: #f83b78;
+}
+
+/* Contenido desplegable */
+.Paso .contenido {
+    padding: 0 26px 20px;
+    color: #ebe4f7;
+    line-height: 1.55;
+    box-sizing: border-box;
+}
+
+.Paso .contenido p:first-child {
+    margin-top: 0;
+}
+
+.Paso .contenido p:last-child,
+.Paso .contenido ol:last-child {
+    margin-bottom: 0;
+}
+
+.Paso .contenido code {
+    display: inline-block;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: rgba(5, 3, 12, 0.55);
+    border: 1px solid rgba(110, 243, 255, 0.22);
+    color: #6ef3ff;
+    overflow-wrap: anywhere;
+    font-size: 0.9em;
+}
+
+
+.Paso .contenido .bloque-codigo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    max-width: 100%;
+}
+
+.Paso .contenido .bloque-codigo pre {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(5, 3, 12, 0.65);
+    border: 1px solid rgba(110, 243, 255, 0.22);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: auto;
+    box-sizing: border-box;
+}
+
+.Paso .contenido .bloque-codigo pre code {
+    display: block;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: #6ef3ff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+.Paso .contenido .boton-copiar {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(175, 68, 239, 0.16);
+    border: 1px solid rgba(175, 68, 239, 0.4);
+    color: #e9d5ff;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.Paso .contenido .boton-copiar:hover {
+    background: rgba(255, 46, 147, 0.22);
+    border-color: rgba(255, 46, 147, 0.6);
+    color: #ffffff;
+}
+
+.Paso .contenido .boton-copiar:active {
+    transform: scale(0.95);
+}
+
+.Paso .contenido .boton-copiar .icono-copiado {
+    display: none;
+}
+
+.Paso .contenido .boton-copiar.copiado {
+    background: rgba(110, 243, 255, 0.18);
+    border-color: rgba(110, 243, 255, 0.6);
+    color: #6ef3ff;
+}
+
+.Paso .contenido .boton-copiar.copiado .icono-copiar {
+    display: none;
+}
+
+.Paso .contenido .boton-copiar.copiado .icono-copiado {
+    display: inline-flex;
+}
+
+.Paso .contenido .lista-comandos {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 18px;
+    padding-left: 20px;
+}
+
+.Paso .contenido .lista-comandos li p {
+    margin: 0 0 10px;
+    color: violet;
+}
+
+.Paso p{
+    color: #F78958;
+    text-align: left;
+}

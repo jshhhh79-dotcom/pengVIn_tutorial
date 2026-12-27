@@ -1,0 +1,10 @@
+---
+const { titulo, abierto = false } = Astro.props;
+---
+
+<details class="Paso" open={abierto}>
+    <summary>{titulo}</summary>
+    <div class="contenido">
+        <slot />
+    </div>
+</details>

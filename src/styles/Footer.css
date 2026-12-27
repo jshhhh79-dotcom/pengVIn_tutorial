@@ -1,0 +1,22 @@
+footer {
+    margin-top: 40px;
+    padding: 20px 24px;
+    background-color: rgba(10, 7, 29, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(175, 68, 239, 0.3);
+    color: #ebe4f7;
+    text-align: center;
+}
+
+footer .footer-aviso {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: rgba(235, 228, 247, 0.85);
+}
+
+footer .footer-aviso strong {
+    color: #f83b78;
+}

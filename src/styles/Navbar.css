@@ -1,0 +1,64 @@
+nav {
+    background-color: rgba(10, 7, 29, 0.45);
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 10px 32px;
+    color: #f83b78;
+}
+
+nav ul {
+    flex: 1;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 50px;
+    padding: 8px 20px;
+    text-decoration: none;
+    font-weight: 600;
+    color: #c574ff;
+    cursor: pointer;
+
+    /* Efecto cápsula transparente con blur igual al de .Paso */
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(175, 68, 239, 0.35);
+    box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        color 0.25s ease;
+}
+
+nav a:hover {
+    background: rgba(175, 68, 239, 0.14);
+    border-color: rgba(255, 46, 147, 0.5);
+    box-shadow:
+        0 10px 32px rgba(175, 68, 239, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    color: #f83b78;
+}
+
+nav a .nav-icono {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 12px;
+    flex-shrink: 0;
+}

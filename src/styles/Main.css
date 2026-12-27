@@ -1,0 +1,15 @@
+main {
+    flex: 1;
+}
+
+.Titulo_central{
+    align-items: center;
+    text-align: center;
+    color: #F83B78;
+}
+
+.contenido_principal{
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+}

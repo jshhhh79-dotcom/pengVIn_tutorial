@@ -1,0 +1,393 @@
+---
+import Navbar from "../components/navbar.astro";
+import Footer from "../components/footer.astro";
+import Seccion from "../components/seccion.astro";
+import { Icon } from "astro-icon/components";
+
+import "../styles/seccion.css";
+import "../styles/Main.css";
+import "../styles/fondo.css";
+---
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>Astro</title>
+    </head>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+    </style>
+
+    <body>
+        <Navbar />
+        <main>
+            <article class="Titulo_central">
+                <h1>
+                    Esta es una guia de instalacion para el PORT PengVIn
+                    mediante radicle en la terminal
+                </h1>
+                <h3 style="color: red;" >
+                    Importante: Todo este proceso se recomienda hacer en una
+                    terminal BASH
+                    <h3/>
+            </article>
+
+            <div class="contenido_principal">
+                <Seccion titulo="1. Abriendo una terminal en bash">
+                    <p>Abre tu terminal y ejecuta la siguiente linea</p>
+                    <div class="bloque-codigo">
+                        <pre><code>{"bash"}</code></pre>
+                        <button
+                            type="button"
+                            class="boton-copiar"
+                            aria-label="Copiar código"
+                            title="Copiar código"
+                        >
+                            <Icon
+                                name="lucide:copy"
+                                size={16}
+                                class="icono-copiar"
+                            />
+                            <Icon
+                                name="lucide:check"
+                                size={16}
+                                class="icono-copiado"
+                            />
+                        </button>
+                    </div>
+                    <p>
+                        Este comando convertira tu terminal en bash que es la
+                        recomendada para la instalacion
+                    </p>
+                </Seccion>
+
+                <Seccion titulo="2. Instalar Radicle">
+                    <p>
+                        Para instalar Radicle ejecutaremos el siguiente comando
+                        en la terminal
+                    </p>
+
+                    <div class="bloque-codigo">
+                        <pre><code>{"curl -sSLf https://radicle.dev/install | sh"}</code></pre>
+                        <button
+                            type="button"
+                            class="boton-copiar"
+                            aria-label="Copiar código"
+                            title="Copiar código"
+                        >
+                            <Icon
+                                name="lucide:copy"
+                                size={16}
+                                class="icono-copiar"
+                            />
+                            <Icon
+                                name="lucide:check"
+                                size={16}
+                                class="icono-copiado"
+                            />
+                        </button>
+                    </div>
+
+                    <p>
+                        Este proceso puede demorar diferente en cada equipo ,
+                        debemos esperar que termine la instalacion
+                    </p>
+                </Seccion>
+
+                <Seccion titulo="3. Crear usuario en Radicle">
+                    <p>
+                        Para crear un usuario en Radicle ejecuta el siguiente
+                        comando en la terminal
+                    </p>
+
+                    <div class="bloque-codigo">
+                        <pre><code>{"rad auth"}</code></pre>
+                        <button
+                            type="button"
+                            class="boton-copiar"
+                            aria-label="Copiar código"
+                            title="Copiar código"
+                        >
+                            <Icon
+                                name="lucide:copy"
+                                size={16}
+                                class="icono-copiar"
+                            />
+                            <Icon
+                                name="lucide:check"
+                                size={16}
+                                class="icono-copiado"
+                            />
+                        </button>
+                    </div>
+
+                    <p>
+                        solo te pedira dos cosas :
+                        <ol>
+                            <li>Nombre de usuario</li>
+                            <li>Contraseña</li>
+                        </ol>
+                    </p>
+                </Seccion>
+
+                <Seccion titulo="4. Iniciar Nodo en Radicle">
+                    <p>
+                        Para levantar un Nodo en radicle ejecuta el siguiente
+                        comando en la terminal , (Te pedira tu contraseña de radicle)
+                    </p>
+
+                    <div class="bloque-codigo">
+                        <pre><code>{"rad node start"}</code></pre>
+                        <button
+                            type="button"
+                            class="boton-copiar"
+                            aria-label="Copiar código"
+                            title="Copiar código"
+                        >
+                            <Icon
+                                name="lucide:copy"
+                                size={16}
+                                class="icono-copiar"
+                            />
+                            <Icon
+                                name="lucide:check"
+                                size={16}
+                                class="icono-copiado"
+                            />
+                        </button>
+                    </div>
+
+                    <p>
+                        Esto levantara una conexion con Radicle permitiendo
+                        descargar pengVIn mas adelante
+                    </p>
+                </Seccion>
+
+                <Seccion titulo="5.Verificar estado del Nodo">
+                    <p>
+                        Para validar el estado del Nodo que levantamos se
+                        ejecuta el siguiente comando
+                    </p>
+
+                    <div class="bloque-codigo">
+                        <pre><code>{"rad node status"}</code></pre>
+                        <button
+                            type="button"
+                            class="boton-copiar"
+                            aria-label="Copiar código"
+                            title="Copiar código"
+                        >
+                            <Icon
+                                name="lucide:copy"
+                                size={16}
+                                class="icono-copiar"
+                            />
+                            <Icon
+                                name="lucide:check"
+                                size={16}
+                                class="icono-copiado"
+                            />
+                        </button>
+                    </div>
+
+                    <p>
+                        deberia mostrarte una tabla con las distintas conexiones
+                        exitosas
+                    </p>
+                </Seccion>
+
+                <Seccion titulo="6. Instalar pengVIn">
+                    <p>
+                        Para instalar pengVIn debemos ejecutar los siguientes
+                        comandos en la terminal
+                    </p>
+
+                    <ol class="lista-comandos">
+                        <li>
+                            <p>
+                                Su objetivo es establecer una conexión directa
+                                con un nodo semilla (seed) de Radicle antes de
+                                intentar instalar pengVIn.
+                            </p>
+                            <div class="bloque-codigo">
+                                <pre><code>{'PATH="$HOME/.radicle/bin:$PATH" rad node connect --timeout 4s z6MkoD4tKh4U8QKLQi5c91QMrAPJNVKsXEmfXEWHnZN5YenP@hkm0b4ywrts.sn.mynetname.net:8776 || :'}</code></pre>
+                                <button
+                                    type="button"
+                                    class="boton-copiar"
+                                    aria-label="Copiar código"
+                                    title="Copiar código"
+                                >
+                                    <Icon
+                                        name="lucide:copy"
+                                        size={16}
+                                        class="icono-copiar"
+                                    />
+                                    <Icon
+                                        name="lucide:check"
+                                        size={16}
+                                        class="icono-copiado"
+                                    />
+                                </button>
+                            </div>
+                        </li>
+                        <li>
+                            <p>
+                                Su objetivo es clonar el repositorio de pengVIn
+                                y ejecutar inmediatamente su instalador.
+                            </p>
+                            <div class="bloque-codigo">
+                                <pre><code>{'PATH="$HOME/.radicle/bin:$PATH" rad clone --seed z6MkoD4tKh4U8QKLQi5c91QMrAPJNVKsXEmfXEWHnZN5YenP --scope followed --timeout 90s --signed-refs-feature-level parent rad:z2K8fticzSEZb5PF9YDFk2GHY3V3b PengVIn && ./PengVIn/install.sh'}</code></pre>
+                                <button
+                                    type="button"
+                                    class="boton-copiar"
+                                    aria-label="Copiar código"
+                                    title="Copiar código"
+                                >
+                                    <Icon
+                                        name="lucide:copy"
+                                        size={16}
+                                        class="icono-copiar"
+                                    />
+                                    <Icon
+                                        name="lucide:check"
+                                        size={16}
+                                        class="icono-copiado"
+                                    />
+                                </button>
+                            </div>
+                        </li>
+                    </ol>
+                </Seccion>
+
+                <Seccion titulo="7. Detener Nodo en Radicle">
+                    <p>
+                        Para detener un Nodo en radicle ejecuta el siguiente
+                        comando en la terminal
+                    </p>
+
+                    <div class="bloque-codigo">
+                        <pre><code>{"rad node stop"}</code></pre>
+                        <button
+                            type="button"
+                            class="boton-copiar"
+                            aria-label="Copiar código"
+                            title="Copiar código"
+                        >
+                            <Icon
+                                name="lucide:copy"
+                                size={16}
+                                class="icono-copiar"
+                            />
+                            <Icon
+                                name="lucide:check"
+                                size={16}
+                                class="icono-copiado"
+                            />
+                        </button>
+                    </div>
+
+                    <p>Esto detiene el nodo de conexion con Radicle</p>
+                </Seccion>
+
+                <Seccion titulo="8. Actualizar pengVIn">
+                    <p>
+                        Para actualizar pengVIn se debe Iniciar un nodo en la
+                        terminal con el comando
+                    </p>
+                    <div class="bloque-codigo">
+                        <pre><code>{"rad node start"}</code></pre>
+                        <button
+                            type="button"
+                            class="boton-copiar"
+                            aria-label="Copiar código"
+                            title="Copiar código"
+                        >
+                            <Icon
+                                name="lucide:copy"
+                                size={16}
+                                class="icono-copiar"
+                            />
+                            <Icon
+                                name="lucide:check"
+                                size={16}
+                                class="icono-copiado"
+                            />
+                        </button>
+                    </div>
+                    <p>
+                        luego de eso utilizar la aplicacion de pengVIn para
+                        actualizar
+                    </p>
+                </Seccion>
+            </div>
+        </main>
+        <Footer />
+        <script>
+            async function copiarTexto(texto: string) {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(texto);
+                    return;
+                }
+
+                const area = document.createElement("textarea");
+                area.value = texto;
+                area.style.position = "fixed";
+                area.style.opacity = "0";
+                document.body.appendChild(area);
+                area.select();
+                document.execCommand("copy");
+                document.body.removeChild(area);
+            }
+
+            const temporizadores = new WeakMap<HTMLButtonElement, number>();
+
+            document
+                .querySelectorAll<HTMLButtonElement>(".boton-copiar")
+                .forEach((boton) => {
+                    boton.addEventListener("click", async () => {
+                        const codigo =
+                            boton
+                                .closest(".bloque-codigo")
+                                ?.querySelector("code")
+                                ?.textContent?.trim() ?? "";
+
+                        if (!codigo) return;
+
+                        try {
+                            await copiarTexto(codigo);
+                            boton.classList.add("copiado");
+                            boton.title = "¡Copiado!";
+                            boton.setAttribute("aria-label", "¡Copiado!");
+
+                            const previo = temporizadores.get(boton);
+                            if (previo) window.clearTimeout(previo);
+
+                            const id = window.setTimeout(() => {
+                                boton.classList.remove("copiado");
+                                boton.title = "Copiar código";
+                                boton.setAttribute(
+                                    "aria-label",
+                                    "Copiar código",
+                                );
+                            }, 2000);
+
+                            temporizadores.set(boton, id);
+                        } catch (err) {
+                            console.error("Error al copiar:", err);
+                        }
+                    });
+                });
+        </script>
+    </body>
+</html>

@@ -1,0 +1,55 @@
+/* Paleta extraída de la imagen PengVIn (estilo Synthwave / Outrun oscuro) */
+:root {
+    --pengvin-void: #05030a;
+    --pengvin-indigo: #0a0517;
+    --pengvin-violet: #110824;
+    --pengvin-pink: #ff2e93;
+    --pengvin-coral: #ff7854;
+    --pengvin-purple: #9d34da;
+    --pengvin-cyan: #6ef3ff;
+}
+
+body {
+    background-color: var(--pengvin-void);
+    background-image:
+        /* Resplandor principal tipo atardecer synthwave (rosa neón -> coral -> púrpura) */
+        radial-gradient(
+            ellipse 68% 45% at 50% -6%,
+            rgba(255, 46, 147, 0.22) 0%,
+            rgba(255, 120, 84, 0.11) 34%,
+            rgba(157, 52, 218, 0.08) 62%,
+            transparent 100%
+        ),
+        /* Halo cálido coral/magenta lateral derecho */
+        radial-gradient(
+            circle at 90% 34%,
+            rgba(255, 120, 84, 0.09) 0%,
+            rgba(255, 46, 147, 0.06) 38%,
+            transparent 70%
+        ),
+        /* Destello cian hielo inspirado en el brillo del pingüino y la tipografía */
+        radial-gradient(
+            ellipse 55% 45% at 12% 88%,
+            rgba(110, 243, 255, 0.13) 0%,
+            rgba(110, 243, 255, 0.04) 42%,
+            transparent 75%
+        ),
+        /* Contraste púrpura/orquídea inferior derecho */
+        radial-gradient(
+            ellipse 50% 45% at 88% 92%,
+            rgba(157, 52, 218, 0.16) 0%,
+            rgba(255, 46, 147, 0.06) 45%,
+            transparent 75%
+        ),
+        /* Degradado base nocturno oscuro índigo-violeta */
+        linear-gradient(
+            180deg,
+            var(--pengvin-void) 0%,
+            var(--pengvin-indigo) 42%,
+            var(--pengvin-violet) 74%,
+            #06030e 100%
+        );
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
