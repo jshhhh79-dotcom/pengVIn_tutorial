@@ -19,7 +19,7 @@ jobs:
       - name: Install, build, and upload your site
         uses: withastro/action@v3
         with:
-          path: ./mi_web # Cambia a "." si subes directamente la carpeta mi_web como raíz del repo
+          path: . # Cambia a "." si subes directamente la carpeta mi_web como raíz del repo
           node-version: 22
 
   deploy:
